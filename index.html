@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Dodajmy trochę stylu dla efektu */
+        td {
+            width: 100px;
+            height: 100px;
+            text-align: center;
+            font-size: 24px;
+            border: 2px solid #333;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gra Pamięć</h1>
+    <table id="grid">
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+    </table>
+
+    <script>
+// Pobieramy tabelę o id "grid"
+const table = document.getElementById("grid");
+
+// Tworzymy tablicę z literami alfabetu
+const alphabet = "ABCDEFGH";
+const letters = alphabet.split("");
+
+// Funkcja do losowego przemieszania elementów w tablicy
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+// Losowo przemieszamy litery
+shuffleArray(letters);
+
+// Iterujemy przez wiersze i komórki tabeli
+for (let row = 0; row < table.rows.length; row++) {
+    for (let col = 0; col < table.rows[row].cells.length; col++) {
+        // Obliczamy indeks litery na podstawie pozycji komórki
+        const index = row * table.rows[row].cells.length + col;
+        // Wybieramy literę z przemieszanej tablicy
+        const letter = letters[index % letters.length];
+        // Ustawiamy literę jako atrybut data-letter
+        table.rows[row].cells[col].setAttribute("data-letter", letter);
+        // Dodajemy obsługę kliknięcia
+        table.rows[row].cells[col].addEventListener("click", () => {
+            // Pobieramy literę z atrybutu data-letter
+            const clickedLetter = table.rows[row].cells[col].getAttribute("data-letter");
+            // Ustawiamy tekst w komórce
+            table.rows[row].cells[col].textContent = clickedLetter;
+        });
+    }
+}
+
+
+
+    </script>
+</body>
+</html>
